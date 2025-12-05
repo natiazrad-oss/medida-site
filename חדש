@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>המרכז הלאומי למדידה – הכוח עובר לאזרחים</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      background-color: #f5f7fb;
+      color: #222;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    a {
+      color: #0b3d91;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background-color: #0b3d91;
+      color: #fff;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title span:first-child {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .logo-title span:last-child {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #1565c0;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: #0d47a1;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 24px;
+      border: 1px solid #0b3d91;
+      background-color: #fff;
+      color: #0b3d91;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #e3edff 50%, #ffffff 100%);
+      padding: 30px 0 24px;
+      border-bottom: 1px solid #d1d9ee;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .hero-text {
+      flex: 2;
+    }
+
+    .hero-text h1 {
+      font-size: 28px;
+      margin: 0 0 8px;
+      color: #0b3d91;
+    }
+
+    .hero-text h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+      color: #1565c0;
+    }
+
+    .hero-text p {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .hero-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      background-color: #e3f2fd;
+      color: #0b3d91;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .hero-highlight {
+      flex: 1;
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 13px;
+    }
+
+    .hero-highlight h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #0b3d91;
+    }
+
+    section.section {
+      padding: 24px 0;
+    }
+
+    section.section:nth-of-type(even) {
+      background-color: #ffffff;
+    }
+
+    h3.section-title {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #0b3d91;
+    }
+
+    .section p {
+      font-size: 14px;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .two-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .two-column {
+        flex-direction: row;
+      }
+    }
+
+    .two-column > div {
+      flex: 1;
+    }
+
+    ul {
+      padding-right: 20px;
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .table-wrapper {
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+
+    table.index-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      font-size: 13px;
+    }
+
+    table.index-table th,
+    table.index-table td {
+      padding: 8px 6px;
+      text-align: right;
+      border-bottom: 1px solid #e3e8f5;
+    }
+
+    table.index-table th {
+      background-color: #e3edff;
+      color: #0b3d91;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    table.index-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tag-positive {
+      color: #1b5e20;
+      font-weight: bold;
+      font-size: 11px;
+    }
+
+    .tag-negative {
+      color: #b71c1c;
+      font-weight: bold;
+      font-size: 11px;
+    }
+
+    .tag-neutral {
+      color: #555;
+      font-size: 11px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: #e3f2fd;
+      color: #0b3d91;
+      font-size: 11px;
+    }
+
+    .cta-center {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .faq-item {
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .faq-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    footer {
+      background-color: #0b3d91;
+      color: #fff;
+      padding: 14px 0;
+      margin-top: 24px;
+      font-size: 12px;
+    }
+
+    .footer-links a {
+      color: #bbdefb;
+      margin-left: 12px;
+      font-size: 12px;
+    }
+
+    form {
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #c5cbe5;
+      background-color: #f1f4fb;
+      font-size: 13px;
+    }
+
+    label {
+      display: block;
+      margin: 6px 0 3px;
+      font-size: 13px;
+    }
+
+    .form-row {
+      margin-bottom: 6px;
+    }
+
+    .small-text {
+      font-size: 12px;
+      color: #555;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo-title">
+          <span>המרכז הלאומי למדידה</span>
+          <span>הכוח עובר לאזרחים</span>
+        </div>
+        <nav>
+          <a href="#about">מי אנחנו</a>
+          <a href="#how-it-works">איך זה עובד</a>
+          <a href="#index">מדד התקשורת</a>
+          <a href="#polls">סקרים חיים</a>
+          <a href="#faq">שאלות ותשובות</a>
+          <a href="#register" class="btn-outline">התחברות / הרשמה</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">חוכמת ההמונים • שקיפות מלאה • בלי בוטים</div>
+        <h1>הכוח עובר לאזרחים</h1>
+        <h2>מדד אמון וסקרים בזמן אמת – מבוסס על אנשים אמיתיים בלבד</h2>
+        <p>
+          "המרכז הלאומי למדידה" מחזיר את הזכות למדוד את דעת הציבור לידיים של הציבור עצמו.
+          בלי מניפולציות, בלי סקרים בדויים, בלי בוטים – כל קול מזוהה, וכל הצבעה גלויה.
+        </p>
+        <p>
+          הצטרפו למערכת שבה <strong>כל תעודת זהות היא קול אחד</strong>, וכל נתון נבנה
+          מהצבעות אמיתיות של אזרחים.
+        </p>
+        <div class="hero-actions">
+          <a href="#register" class="btn-primary">להצטרפות והרשמה</a>
+          <a href="#index" class="btn-outline">לצפייה במדד התקשורת</a>
+        </div>
+      </div>
+
+      <div class="hero-highlight">
+        <h3>מה זה מדד התקשורת?</h3>
+        <p>
+          מדד ציבורי שמציג, עבור כל עיתונאי וכל כלי תקשורת:
+        </p>
+        <ul>
+          <li><strong>מדד אמון</strong> – מה הציבור חושב על אמינות והגינות.</li>
+          <li><strong>מדד רייטינג</strong> – כמה חשיפה והשפעה יש להם.</li>
+        </ul>
+        <p>
+          השילוב ביניהם מייצר תמונה ברורה: מי מוכר – ומי באמת אמין.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- מי אנחנו / למה אין בוטים -->
+  <section class="section" id="about">
+    <div class="container">
+      <h3 class="section-title">מי אנחנו</h3>
+      <p>
+        המרכז
